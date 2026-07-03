@@ -1,0 +1,9 @@
+.footer-component {
+  background: linear-gradient(#6021c4, #1c148c);
+  text-align: center;
+  padding: 15px;
+}
+
+.footer-component p {
+  margin: 2px 0;
+}

@@ -1,0 +1,18 @@
+<section class="inicio-component">
+  <div class="banner">
+    <img src="image.png" alt="Banner" class="banner-img">
+  </div>
+
+  @if (!isResultLoaded()) {
+    <p class="cargando-texto">Cargando productos...</p>
+  }
+
+  <div class="productos">
+    @for (juego of listaJuegos(); track juego.id) {
+      <div class="producto">
+        <img [src]="juego.img" [alt]="juego.nombre" class="producto-img">
+        <p>{{ juego.nombre }}</p>
+      </div>
+    }
+  </div>
+</section>

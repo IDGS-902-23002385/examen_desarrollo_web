@@ -1,0 +1,50 @@
+
+<div class="app-component">
+  <section class="inicio-component">
+    GALERIA
+    <div class="banner">
+      <img src="image.png" alt="Banner" class="banner-img">
+    </div>
+
+    <div class="filtros">
+      <input type="text" class="barra-busqueda" placeholder="Buscar juego..."[ngModel]="busqueda()"(ngModelChange)="actualizarBusqueda($event)">
+
+      <div class="radio-categorias">
+        <label class="radio-item">
+          <input
+            type="radio"
+            name="categoria"
+            [checked]="categoriaSeleccionada() === 0"
+            (change)="seleccionarCategoria(0)">
+          Todas
+        </label>
+
+        @for (categoria of listaCategorias(); track categoria.idCategoria) {
+          <label class="radio-item">
+            <input
+              type="radio"
+              name="categoria"
+              [checked]="categoriaSeleccionada() === categoria.idCategoria"
+              (change)="seleccionarCategoria(categoria.idCategoria)">
+            {{ categoria.nombre }}
+          </label>
+        }
+      </div>
+    </div>
+
+    @if (!isResultLoaded()) {
+      <p class="cargando-texto">Cargando productos...</p>
+    }
+
+    <div class="productos">
+      @for (juego of juegosFiltrados(); track juego.id) {
+        <div class="producto">
+          <img [src]="juego.img" [alt]="juego.nombre" class="producto-img">
+          <p>{{ juego.nombre }}</p>
+        </div>
+      } @empty {
+        <p class="sin-resultados">No se encontraron juegos.</p>
+      }
+    </div>
+  </section>
+</div>
